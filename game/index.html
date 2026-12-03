@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON FREEWAY — Midnight Outrun</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07040f; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .hud { position: fixed; font-family: "Arial Black", "Segoe UI", Arial, sans-serif; color: #eaf6ff;
+         text-shadow: 0 0 8px rgba(0, 229, 255, .8), 0 0 22px rgba(0, 229, 255, .35); pointer-events: none;
+         user-select: none; z-index: 5; }
+  .hud .label { font-size: 12px; letter-spacing: .35em; color: #ff2ea6;
+         text-shadow: 0 0 8px rgba(255, 46, 166, .9); }
+  .hud .big { font-size: 44px; line-height: 1; }
+  #hud-lap { top: 18px; left: 22px; }
+  #hud-time { top: 14px; left: 50%; transform: translateX(-50%); text-align: center; }
+  #hud-time .big { font-size: 40px; }
+  #hud-speed { top: 18px; right: 22px; text-align: right; }
+  #hud-speed .big { font-size: 56px; color: #fff; }
+  #hud-pos { top: 118px; right: 22px; text-align: right; }
+  #hud-progress { left: 22px; bottom: 18px; width: 30%; }
+  #hud-progress .bar { height: 10px; border: 1px solid #00e5ff; border-radius: 6px; overflow: hidden;
+         box-shadow: 0 0 10px rgba(0, 229, 255, .6); background: rgba(0, 229, 255, .08); }
+  #hud-progress .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff2ea6, #00e5ff); }
+  #hud-progress .cap { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .25em;
+         color: #9be8ff; margin-top: 4px; }
+  #hud-msg { top: 34%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 100%; }
+  #hud-msg .big { font-size: 92px; letter-spacing: .12em; color: #fff;
+         text-shadow: 0 0 18px rgba(255, 46, 166, .95), 0 0 60px rgba(255, 46, 166, .5); }
+  #hud-msg .sub { font-size: 20px; letter-spacing: .4em; color: #00e5ff; margin-top: 8px;
+         text-shadow: 0 0 12px rgba(0, 229, 255, .9); }
+  #hud-title { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         background: radial-gradient(ellipse at 50% 65%, rgba(60, 10, 90, .55), rgba(4, 2, 10, .88) 70%);
+         pointer-events: auto; cursor: pointer; }
+  #hud-title h1 { margin: 0; font-size: 84px; letter-spacing: .08em; color: #fff;
+         text-shadow: 0 0 12px #ff2ea6, 0 0 44px #ff2ea6, 0 0 90px #b4006e; }
+  #hud-title h2 { margin: 6px 0 0; font-size: 24px; letter-spacing: .55em; color: #00e5ff;
+         text-shadow: 0 0 12px rgba(0, 229, 255, .9); }
+  #hud-title p { margin-top: 34px; font-size: 15px; letter-spacing: .2em; color: #cfe9ff; line-height: 2; text-align: center; }
+  #hud-title .go { color: #ffe14d; text-shadow: 0 0 14px rgba(255, 225, 77, .9); font-size: 18px; letter-spacing: .4em; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="NEON FREEWAY: a pseudo-3D night highway race. Steer with arrow keys, dodge traffic, finish 3 laps before the clock runs out."></canvas>
+<div class="hud" id="hud-lap"><div class="label">LAP</div><div class="big" id="lap-num">1/3</div></div>
+<div class="hud" id="hud-time"><div class="label">TIME LEFT</div><div class="big" id="time-num">90</div></div>
+<div class="hud" id="hud-speed"><div class="label">SPEED</div><div class="big"><span id="speed-num">0</span><span style="font-size:20px"> km/h</span></div></div>
+<div class="hud" id="hud-pos"><div class="label">OVERTAKES</div><div class="big" id="pos-num">0</div></div>
+<div class="hud" id="hud-progress"><div class="bar"><div class="fill" id="prog-fill"></div></div>
+  <div class="cap"><span>START</span><span id="prog-dist">0.0 KM</span><span>FINISH</span></div></div>
+<div class="hud" id="hud-msg"><div class="big" id="msg-big"></div><div class="sub" id="msg-sub"></div></div>
+<div class="hud" id="hud-title">
+  <h1>NEON FREEWAY</h1>
+  <h2>MIDNIGHT OUTRUN</h2>
+  <p>3 LAPS OF THE NEON FREEWAY &middot; DODGE THE TRAFFIC &middot; BEAT THE CLOCK<br>
+  ARROWS / WASD TO DRIVE &middot; UP = ACCELERATE &middot; DOWN = BRAKE &middot; R = RESTART</p>
+  <p class="go">CLICK OR PRESS ENTER TO RACE</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
